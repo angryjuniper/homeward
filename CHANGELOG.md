@@ -2,13 +2,18 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 0.2.0 - 2026-12-26
 
-- Logo and browser icon
-- Install guide for Raspberry Pi, Linux, Docker, Proxmox, Mac, Windows and cloud servers, and a help page
+- Install guide for Raspberry Pi, Linux, Docker, Proxmox, Mac, Windows and cloud servers, saying which were tested
+- Help page for fixing common problems
 - `compose.yaml` for Docker
 - The systemd service finds Node.js wherever it is installed
+- Logo and browser icon
 - Screenshots and an animation in the README, remade with `npm run record`
+- The tests say so when the browser can't start, instead of hanging
+
+No settings changed. To update an existing Linux install, also copy `deploy/homeward.service` to `/etc/systemd/system/`
+again and run `sudo systemctl daemon-reload`.
 
 ## 0.1.0 - 2026-12-26
 

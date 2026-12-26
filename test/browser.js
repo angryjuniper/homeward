@@ -24,7 +24,12 @@ export async function openBrowser(executable, { width = 1280, height = 720, scal
   if (process.getuid?.() === 0) args.push('--no-sandbox'); // Chromium refuses to sandbox as root
   const child = spawn(executable, [...args, 'about:blank'], { stdio: 'ignore' });
   const portFile = path.join(profile, 'DevToolsActivePort');
-  const port = await until(() => fs.existsSync(portFile) && fs.readFileSync(portFile, 'utf8').split('\n')[0], 'the browser', 20_000);
+  child.once('exit', (code) => code && fs.rmSync(profile, { recursive: true, force: true }));
+  const started = () => {
+    if (child.exitCode) throw new Error(`The browser didn't start. Run it to see why, often a missing system library: ${executable} --version`);
+    return fs.existsSync(portFile);
+  };
+  const port = await until(() => started() && fs.readFileSync(portFile, 'utf8').split('\n')[0], 'the browser', 20_000);
   const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   const socket = new WebSocket(targets.find(({ type }) => type === 'page').webSocketDebuggerUrl);
   await new Promise((resolve, reject) => Object.assign(socket, { onopen: resolve, onerror: reject }));

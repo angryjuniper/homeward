@@ -23,8 +23,9 @@ describe('TV page', { concurrency: true }, () => {
     for (const screen of SCREENS) {
       test(`${name} at ${screen.width}x${screen.height}`, { skip: !executable && 'not installed' }, async (t) => {
         const sim = await startSimulator({ port: 0, tvOptions: { launchDelayMs: 1500 } });
-        const page = await openBrowser(executable, screen);
-        t.after(async () => (await page.close(), await sim.close()));
+        let page;
+        t.after(async () => (await page?.close(), await sim.close())); // also if the browser doesn't start
+        page = await openBrowser(executable, screen);
         const shot = async (label) => {
           if (!process.env.SHOTS) return;
           await sleep(1000); // let transitions finish
