@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home</title>
+    <link rel="icon" href="/icon.svg">
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <style></style>
+  </head>
+  <body>
+    <canvas class="glow" width="160" height="90" aria-hidden="true"></canvas>
+
+    <time class="clock"></time>
+
+    <main class="pages">
+      <section class="page" data-page="home" aria-label="Home">
+        <div class="grid"></div>
+        <p class="hint" aria-hidden="true">Library<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></p>
+      </section>
+      <section class="page" data-page="library" aria-labelledby="library-title">
+        <h1 id="library-title">Library</h1>
+        <div class="viewport"><div class="grid"></div></div>
+      </section>
+    </main>
+
+    <div class="curtain" aria-hidden="true"></div>
+    <p class="notice" role="status"></p>
+    <script type="application/json" id="data"></script>
+    <script type="module"></script>
+  </body>
+</html>

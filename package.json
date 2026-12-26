@@ -1,0 +1,20 @@
+{
+  "name": "homeward",
+  "version": "0.1.0",
+  "description": "A clean, ad-free home screen for Vizio SmartCast TVs",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "sim": "node sim/run.js",
+    "chromium128": "node scripts/chromium.js 128",
+    "chromium87": "node scripts/chromium.js 87",
+    "preversion": "npm test",
+    "test": "node --test \"test/*.test.js\"",
+    "probe": "node server/probe.js",
+    "pair": "node server/pair.js",
+    "try": "node server/main.js --once",
+    "start": "node server/main.js"
+  }
+}

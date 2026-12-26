@@ -1,0 +1,117 @@
+{
+  "jellyfin": {
+    "name": "Jellyfin",
+    "kind": "jellyfin",
+    "look": { "from": "#1d1535", "to": "#0a1a2c", "glow": "#6a5bd0", "logo": 50 }
+  },
+  "apple-tv": {
+    "name": "Apple TV",
+    "launch": { "nameSpace": 3, "appId": "4", "message": null },
+    "look": { "from": "#3a3a3d", "to": "#111113", "glow": "#8e8e96", "logo": 34.7 }
+  },
+  "crunchyroll": {
+    "name": "Crunchyroll",
+    "launch": { "nameSpace": 2, "appId": "481", "message": null },
+    "look": { "from": "#ff7a1a", "to": "#f05400", "glow": "#ff6a10", "logo": 24.4 }
+  },
+  "disney-plus": {
+    "name": "Disney+",
+    "launch": { "nameSpace": 2, "appId": "75", "message": null },
+    "look": { "from": "#17409f", "to": "#050f3c", "glow": "#2358d8", "logo": 40 }
+  },
+  "hbo-max": {
+    "name": "HBO Max",
+    "launch": { "nameSpace": 2, "appId": "128", "message": null },
+    "look": { "from": "#26262b", "to": "#000000", "glow": "#7d7d8c", "logo": 28.6 }
+  },
+  "hulu": {
+    "name": "Hulu",
+    "launch": { "nameSpace": 2, "appId": "3", "message": null },
+    "look": { "from": "#2bee95", "to": "#0cc46c", "glow": "#1ce783", "logo": 42.3 }
+  },
+  "netflix": {
+    "name": "Netflix",
+    "launch": { "nameSpace": 3, "appId": "1", "message": "additionalDataUrl=http%3A%2F%2Flocalhost%3A56789%2Fapps%2FNetflix%2Fdial_data%3F" },
+    "look": { "from": "#1f0608", "to": "#050102", "glow": "#e50914", "logo": 46.8 }
+  },
+  "youtube": {
+    "name": "YouTube",
+    "launch": { "nameSpace": 5, "appId": "1", "message": null },
+    "look": { "from": "#ffffff", "to": "#e4e4e8", "glow": "#ff3b3b", "logo": 51.3 }
+  },
+  "prime-video": {
+    "name": "Prime Video",
+    "launch": { "nameSpace": 2, "appId": "4", "message": null },
+    "look": { "from": "#1fa2ff", "to": "#0a62c9", "glow": "#1a98ff", "logo": 43.8 }
+  },
+  "peacock": {
+    "name": "Peacock",
+    "launch": { "nameSpace": 2, "appId": "88", "message": null },
+    "look": { "from": "#26262b", "to": "#050506", "glow": "#f2c230", "logo": 43.7 }
+  },
+  "paramount-plus": {
+    "name": "Paramount+",
+    "launch": { "nameSpace": 2, "appId": "37", "message": null },
+    "look": { "from": "#1673ff", "to": "#0040c0", "glow": "#1b6dff", "logo": 50.6 }
+  },
+  "espn": {
+    "name": "ESPN",
+    "launch": { "nameSpace": 2, "appId": "669", "message": null },
+    "look": { "from": "#e0242e", "to": "#b00d17", "glow": "#e3222b", "logo": 48.9 }
+  },
+  "youtube-tv": {
+    "name": "YouTube TV",
+    "launch": { "nameSpace": 5, "appId": "3", "message": null },
+    "look": { "from": "#ffffff", "to": "#e4e4e8", "glow": "#ff3b3b", "logo": 56.6 }
+  },
+  "plex": {
+    "name": "Plex",
+    "launch": { "nameSpace": 2, "appId": "9", "message": null },
+    "look": { "from": "#35383d", "to": "#17191c", "glow": "#ebaf00", "logo": 35.6 }
+  },
+  "tubi": {
+    "name": "Tubi",
+    "launch": { "nameSpace": 2, "appId": "61", "message": null },
+    "look": { "from": "#8a2cff", "to": "#4a00c4", "glow": "#7408ff", "logo": 45.4 }
+  },
+  "pluto-tv": {
+    "name": "Pluto TV",
+    "launch": { "nameSpace": 0, "appId": "E6F74C01", "message": "{\"CAST_NAMESPACE\":\"urn:x-cast:tv.pluto\",\"CAST_MESSAGE\":{\"command\":\"initializePlayback\",\"channel\":\"\",\"episode\":\"\",\"time\":0}}" },
+    "look": { "from": "#2c2c31", "to": "#000000", "glow": "#ffe14d", "logo": 28.1 }
+  },
+  "fandango": {
+    "name": "Fandango at Home",
+    "launch": { "nameSpace": 2, "appId": "31", "message": "https://my.vudu.com/castReceiver/index.html?launch-source=app-icon" },
+    "look": { "from": "#1f6fff", "to": "#0c2f86", "glow": "#3a7bff", "logo": 24.3 }
+  },
+  "starz": {
+    "name": "STARZ",
+    "launch": { "nameSpace": 2, "appId": "151", "message": null },
+    "look": { "from": "#0f4a4c", "to": "#041a1b", "glow": "#1a9a9d", "logo": 51 }
+  },
+  "amc-plus": {
+    "name": "AMC+",
+    "launch": { "nameSpace": 2, "appId": "218", "message": null },
+    "look": { "from": "#2b2b2e", "to": "#0a0a0b", "glow": "#a0a0a8", "logo": 33.8 }
+  },
+  "discovery-plus": {
+    "name": "discovery+",
+    "launch": { "nameSpace": 2, "appId": "486", "message": null },
+    "look": { "from": "#2a53ff", "to": "#0a1c8c", "glow": "#2e5bff", "ink": "#ffffff", "word": "discovery+", "weight": 700, "track": -0.02, "logo": 14 }
+  },
+  "pbs": {
+    "name": "PBS",
+    "launch": { "nameSpace": 2, "appId": "129", "message": null },
+    "look": { "from": "#2f49e0", "to": "#1a2a94", "glow": "#3a57ff", "ink": "#ffffff", "word": "PBS", "weight": 800, "track": -0.02, "size": 1.25, "logo": 15 }
+  },
+  "watchfree-plus": {
+    "name": "WatchFree+",
+    "launch": { "nameSpace": 2, "appId": "3014", "message": "http://127.0.0.1:12345/scfs/sctv/main.html#/watchfreeplus" },
+    "look": { "from": "#ff8a2b", "to": "#c94700", "glow": "#ff8226", "ink": "#ffffff", "word": "WatchFree+", "weight": 700, "track": -0.02, "size": 0.9 }
+  },
+  "vizio-home": {
+    "name": "Vizio Home",
+    "kind": "vizio-home",
+    "look": { "from": "#2a2d33", "to": "#16181c", "glow": "#6b7280", "ink": "#d5d9e0", "word": "Vizio Home", "weight": 550, "track": -0.02 }
+  }
+}

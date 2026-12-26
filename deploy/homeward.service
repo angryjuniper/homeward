@@ -1,0 +1,21 @@
+[Unit]
+Description=Homeward TV home screen
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=homeward
+WorkingDirectory=/opt/homeward
+ExecStart=/usr/local/bin/node server/main.js
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/homeward/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,189 @@
+/*
+ * Built for Chrome 128, the engine on firmware 5.720. Floor: Chrome 87, seen on a P65Q9-J01 in 2022, which
+ * lacks color-mix(), aspect-ratio, :has(), container queries and individual transform properties.
+ *
+ * To stay smooth on the TV's processor, anything that moves is painted once, kept on its own layer
+ * (will-change) and then only transformed or faded. Moving the focus must never cause layout.
+ *
+ * 1rem is 1/80 of the screen width, so the layout is identical at 1280x720 and 1920x1080.
+ */
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/inter.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  --ground: #08090b;
+  --text: #f4f5f7;
+  --text-dim: rgba(244, 245, 247, 0.56);
+  --margin: 4rem; /* 5% of the width, clear of overscan */
+  --gap: 1.75rem;
+  --settle: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --page: cubic-bezier(0.25, 0.8, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { font-size: 1.25vw; background: var(--ground); }
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Backdrop: the focused app lights the room. One tiny canvas stretched over the screen. It is opaque because the
+ * TV's graphics chip is slow at blending see-through layers this large: two fading ones cost 60% of its frames.
+ */
+.glow { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.clock {
+  position: absolute;
+  z-index: 2;
+  top: 2.25rem;
+  right: var(--margin);
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-feature-settings: 'tnum';
+  letter-spacing: -0.01em;
+  color: var(--text-dim);
+}
+
+/* Pages: the library sits one screen below home. */
+.pages { height: 200vh; will-change: transform; transition: transform 380ms var(--page); }
+.pages.library { transform: translateY(-100vh); }
+
+.page { position: relative; height: 100vh; padding: 0 var(--margin); }
+
+.grid { display: grid; gap: var(--gap); }
+
+[data-page='home'] { display: flex; align-items: center; }
+[data-page='home'] .grid { width: 100%; grid-template-columns: repeat(4, 1fr); }
+[data-page='library'] .grid { grid-template-columns: repeat(5, 1fr); will-change: transform; transition: transform 240ms var(--settle); }
+[data-page='library'] .tile { font-size: 0.78em; }
+
+h1 { padding-top: 5.25rem; font-size: 2.25rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.025em; }
+
+/* The library may scroll. The clip area extends past the grid so an enlarged tile isn't cut off. */
+.viewport { height: 32rem; margin: 0 calc(-1 * var(--margin)); padding: 1.75rem var(--margin); overflow: hidden; }
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.25rem;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+.hint svg { display: block; width: 1.25rem; height: 1.25rem; margin: 0.2rem auto 0; }
+.hint path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Tiles */
+.tile {
+  position: relative;
+  z-index: 0; /* not auto: changing from auto causes layout */
+  display: block;
+  width: 100%;
+  padding: 0 0 56.25%; /* 16:9 */
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: 0;
+}
+/* A class rather than :focus, which only applies while the TV gives the page keyboard focus. */
+.tile.focused { z-index: 1; }
+
+/* Painted at its enlarged size and shrunk while at rest, so it is sharpest when focused. */
+.card {
+  position: absolute;
+  inset: -6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.12rem;
+  font-size: 1.12em;
+  background-position: center;
+  background-size: cover;
+  /* The hairline keeps dark tiles distinct from the background. */
+  box-shadow: inset 0 0 0 0.07rem rgba(255, 255, 255, 0.1), 0 0.9rem 1.7rem rgba(0, 0, 0, 0.5);
+  transform: scale(0.8929);
+  will-change: transform;
+  transition: transform 200ms var(--settle);
+}
+
+.card::after { /* light catching the top edge */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 46%);
+  box-shadow: inset 0 0 0 0.14rem rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 140ms linear;
+}
+
+.tile.focused .card { transform: scale(1); } /* not none: adding or removing a transform causes layout */
+.tile.focused .card::after { opacity: 1; }
+.tile.pressed .card { transform: scale(0.95); transition-duration: 80ms; }
+
+/* A logo, a name, or both. Logos are optional (see logos/README.md). --logo is the logo's width on a tile, set per app in server/apps.json. */
+.mark { display: flex; align-items: center; justify-content: center; width: 100%; font-size: 1.75em; line-height: 1.12; }
+.mark svg { display: block; width: var(--logo); height: auto; }
+.mark svg + span { margin-left: 0.4em; }
+.mark span { max-width: 80%; white-space: pre-line; text-align: center; }
+
+/* Curtain: covers the wait while the TV opens the app. */
+.curtain {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 160ms linear;
+}
+.curtain .mark { transform: scale(0.9); transition: transform 500ms var(--settle); }
+.curtain svg { width: calc(var(--logo) * 0.45); }
+.curtain.on { opacity: 1; }
+.curtain.on .mark { transform: none; }
+
+.notice {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 2.25rem;
+  width: -webkit-max-content;
+  width: max-content;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0.8rem 1.6rem;
+  border-radius: 1.6rem;
+  background: #f4f5f7;
+  color: #101114;
+  font-size: 1.25rem;
+  font-weight: 550;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 200ms linear, transform 260ms var(--settle);
+}
+.notice.on { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pages, .card, .curtain .mark, .notice, [data-page='library'] .grid { transition-duration: 1ms !important; }
+}

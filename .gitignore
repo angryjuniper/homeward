@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+data/
+config.json
+artwork/*
+!artwork/README.md
+tv/logos/*
+!tv/logos/README.md

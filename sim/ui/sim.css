@@ -1,0 +1,27 @@
+* { box-sizing: border-box; margin: 0; }
+body { padding: 24px; background: #e9eaed; color: #17181b; font: 15px/1.5 system-ui, sans-serif; }
+main { display: flex; align-items: center; justify-content: center; }
+.screen { position: relative; width: 1024px; height: 576px; flex: none; overflow: hidden; border: 10px solid #0b0b0d; border-radius: 10px; box-sizing: content-box; background: #000; }
+.stage, .stage iframe { width: 1280px; height: 720px; border: 0; }
+.stage { transform: scale(0.8); transform-origin: 0 0; }
+.stage.dark { visibility: hidden; }
+.fake { width: 100%; height: 100%; display: grid; place-items: center; align-content: center; background: #16181c; color: #fff; font-size: 56px; font-weight: 600; text-align: center; }
+.fake small { display: block; font-size: 22px; font-weight: 400; opacity: 0.65; }
+.stock { width: 100%; height: 100%; padding: 48px; background: #20242c; color: #cfd4dd; font-size: 24px; }
+.stock div { display: grid; place-items: center; height: 250px; margin: 24px 0; border: 2px dashed #5b6472; }
+.stock div + div { height: 180px; }
+.remote { display: flex; flex-direction: column; gap: 14px; width: 190px; margin-left: 28px; padding: 18px; border-radius: 28px; background: #1b1c20; }
+.remote button { min-height: 44px; border: 0; border-radius: 22px; background: #33353c; color: #fff; font: inherit; cursor: pointer; }
+.remote button:hover { background: #454851; }
+.pad { display: grid; grid-template: repeat(3, 44px) / repeat(3, 1fr); gap: 6px; }
+.pad button { grid-area: 2 / 2; }
+.pad [data-key='ArrowUp'] { grid-area: 1 / 2; }
+.pad [data-key='ArrowLeft'] { grid-area: 2 / 1; }
+.pad [data-key='ArrowRight'] { grid-area: 2 / 3; }
+.pad [data-key='ArrowDown'] { grid-area: 3 / 2; }
+footer { display: flex; gap: 48px; max-width: 1260px; margin: 24px auto 0; }
+footer section:last-child { flex: 1; }
+h2 { font-size: 15px; }
+label { display: block; margin-top: 8px; }
+label + h2 { margin-top: 16px; }
+.log { height: 170px; padding: 0; overflow: auto; list-style: none; font: 13px/1.6 ui-monospace, monospace; }

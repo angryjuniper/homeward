@@ -1,0 +1,13 @@
+{
+  "tv": { "host": "192.168.1.50" },
+  "server": { "port": 8787, "publicUrl": null },
+  "jellyfin": { "launchUrl": "http://192.168.1.10:8096/Vizio/Launch" },
+  "timeZone": null,
+  "notifyUrl": null,
+  "home": ["jellyfin", "apple-tv", "crunchyroll", "disney-plus", "hbo-max", "hulu", "netflix", "youtube"],
+  "library": [
+    "prime-video", "peacock", "paramount-plus", "espn", "youtube-tv",
+    "plex", "tubi", "pluto-tv", "fandango", "starz",
+    "amc-plus", "discovery-plus", "pbs", "watchfree-plus", "vizio-home"
+  ]
+}

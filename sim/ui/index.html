@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>TV simulator</title>
+    <link rel="icon" href="/icon.svg">
+    <link rel="stylesheet" href="/sim/sim.css">
+    <script type="module" src="/sim/sim.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="screen"><div class="stage"></div></div>
+      <div class="remote" aria-label="Remote">
+        <button data-press="power">Power</button>
+        <button data-press="home">Home</button>
+        <div class="pad">
+          <button data-key="ArrowUp" aria-label="Up">&#9650;</button>
+          <button data-key="ArrowLeft" aria-label="Left">&#9664;</button>
+          <button data-key="Enter">OK</button>
+          <button data-key="ArrowRight" aria-label="Right">&#9654;</button>
+          <button data-key="ArrowDown" aria-label="Down">&#9660;</button>
+        </div>
+        <button data-key="Backspace">Back</button>
+      </div>
+    </main>
+    <footer>
+      <section>
+        <h2>Keyboard</h2>
+        <p>Arrows, Enter, Backspace. H is Home, P is Power.</p>
+        <label><input type="checkbox" class="broken"> Make Jellyfin fail to launch</label>
+        <h2>TV updates</h2>
+        <button data-press="update">Install an update</button>
+        <label><input type="checkbox" class="broken-launcher"> Break the TV's web launcher</label>
+        <p>The TV turns off to update. Press Power afterwards.</p>
+      </section>
+      <section>
+        <h2>What the server did</h2>
+        <ol class="log"></ol>
+      </section>
+    </footer>
+  </body>
+</html>
