@@ -10,6 +10,7 @@
     "sim": "node sim/run.js",
     "chromium128": "node scripts/chromium.js 128",
     "chromium87": "node scripts/chromium.js 87",
+    "record": "node scripts/record.js",
     "preversion": "npm test",
     "test": "node --test \"test/*.test.js\"",
     "probe": "node server/probe.js",

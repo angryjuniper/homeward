@@ -14,11 +14,25 @@ A clean, ad-free home screen for Vizio SmartCast TVs, with optional Jellyfin sup
 
 An independent hobby project. Not made, endorsed or supported by VIZIO or any streaming service.
 
+![Moving between apps, opening the library and starting Jellyfin with the remote](docs/images/demo.webp)
+
+*Recorded in the included simulator, at the page's real speed.*
+
 - Shows only the apps you choose, with the rest in a library one press away
 - Comes back by itself after Home is pressed or the TV is turned on
 - Changes nothing in the TV's firmware
 - Plain JavaScript on Node.js, with no packages to install
 - Includes a simulated TV, so you can try it and develop without a real one
+
+## Screenshots
+
+| Home | Library |
+|---|---|
+| ![Eight app tiles with Jellyfin highlighted](docs/images/home.webp) | ![Fifteen more apps under the heading Library](docs/images/library.webp) |
+| **Opening an app** | **When something goes wrong** |
+| ![The app's name filling the screen while it opens](docs/images/opening.webp) | ![A message saying that Jellyfin didn't open and why](docs/images/message.webp) |
+
+Tiles show names until you [add logos](tv/logos/README.md).
 
 ## How it works
 
@@ -55,7 +69,10 @@ npm run sim          # then open http://127.0.0.1:8787/sim/ and press Power
 npm run chromium128  # optional, in a second terminal: the same page in the TV's browser version (Linux, macOS)
 ```
 
-The simulator runs the real server. Only the TV and Jellyfin are pretend.
+![The simulator: a TV showing the home screen, beside a clickable remote](docs/images/simulator.webp)
+
+The simulator runs the real server. Only the TV and Jellyfin are pretend. `npm run record` uses it to remake the
+pictures on this page.
 
 ## Set it up
 
