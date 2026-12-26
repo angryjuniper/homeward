@@ -90,6 +90,10 @@ spare computer. It needs Node.js 22 or newer, about 90 MB of memory and very lit
 [Proxmox](docs/INSTALL.md#proxmox) and a [Mac or Windows computer](docs/INSTALL.md#mac-or-windows). It also explains why a
 [cloud server](docs/INSTALL.md#cloud-server) is rarely a good idea.
 
+> [!IMPORTANT]
+> Homeward was developed and is used in a Proxmox container. The Raspberry Pi, Mac, Windows and cloud steps were
+> researched but **haven't been tested yet**. The guide says what was tested and how.
+
 To try it from any computer first, reserve a fixed address for the TV in your router and work through these in order.
 Each does a little more than the last. The address is an example.
 

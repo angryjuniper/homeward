@@ -5,15 +5,22 @@ goes back to Vizio's own home.
 
 ## Choose where to run it
 
-| Where | Good for | Tested? |
-|---|---|---|
-| [Raspberry Pi or Linux machine](#raspberry-pi-or-linux) | Most people. Always on, cheap to run | Steps run on Debian 13 (x64), not yet on a Pi |
-| [Docker](#docker) | A NAS or a server that already runs containers | Yes, on Linux |
-| [Proxmox container](#proxmox) | A home server with Proxmox | Yes. This is how it runs day to day |
-| [Mac or Windows computer](#mac-or-windows) | Trying it out, or a computer that is always on | Not yet |
-| [Cloud server](#cloud-server) | Rarely worth it. Read the section first | Not yet |
+> [!IMPORTANT]
+> **Not every setup in this guide has been tested.** Homeward was developed and is used every day in a Proxmox
+> container, with one TV. The Docker and Linux steps were run on a clean system with the simulated TV. The Raspberry Pi,
+> Mac, Windows and cloud steps were researched and written with care, but **nobody has tried them on those machines
+> yet**, so expect that a step may need adjusting.
 
-If you use one marked "not yet", please open an issue to say how it went.
+| Where | Good for | Tested in development? |
+|---|---|---|
+| [Raspberry Pi or Linux machine](#raspberry-pi-or-linux) | Most people. Always on, cheap to run | Linux: yes, on Debian 13 (x64) with the simulated TV. Pi: **researched, not tested** |
+| [Docker](#docker) | A NAS or a server that already runs containers | Yes, on Linux with the simulated TV. NAS, Mac and Windows: **researched, not tested** |
+| [Proxmox container](#proxmox) | A home server with Proxmox | Yes, with a real TV. This is how it runs day to day |
+| [Mac or Windows computer](#mac-or-windows) | Trying it out, or a computer that is always on | **Researched, not tested** |
+| [Cloud server](#cloud-server) | Rarely worth it. Read the section first | **Researched, not tested** |
+
+If you use one that hasn't been tested, please [open an issue](https://github.com/angryjuniper/homeward/issues) to say how
+it went, even if everything worked.
 
 ## What it needs
 
@@ -43,7 +50,7 @@ Then follow one section below. The addresses in them are examples.
 ## Raspberry Pi or Linux
 
 For Raspberry Pi OS, Debian or Ubuntu. On a Pi use the 64-bit system, because Node.js no longer publishes 32-bit
-versions for it. That means a Pi 3, 4, 5 or Zero 2 W.
+versions for it. That means a Pi 3, 4, 5 or Zero 2 W. These steps were tested on Debian 13 on a PC, not on a Pi.
 
 **1. Install Node.js.** The `nodejs` package that comes with Debian 13 is version 20, which is too old, so use
 [NodeSource](https://github.com/nodesource/distributions):
@@ -146,6 +153,9 @@ your settings and pairing are kept. Any logos and artwork you added are copied t
 
 ## Mac or Windows
 
+> [!NOTE]
+> Researched, not tested in development.
+
 This suits trying Homeward out. For everyday use the computer has to stay awake whenever someone might use the TV, so
 turn off automatic sleep or choose a machine that is always on.
 
@@ -204,6 +214,9 @@ Start it with `launchctl load -w ~/Library/LaunchAgents/homeward.plist`, and und
 same path.
 
 ## Cloud server
+
+> [!NOTE]
+> Researched, not tested in development. Only the delay below was measured, in the simulator.
 
 **Running it at home is better.** A cloud server can't see your TV, so it needs a private connection (VPN) into your
 home network, provided by something at home that is always on. That device could usually run Homeward itself.
