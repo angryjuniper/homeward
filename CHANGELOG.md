@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- Logo and browser icon
+- Screenshots and an animation in the README, remade with `npm run record`
+
 ## 0.1.0 - 2026-12-26
 
 First release, running on a real P65Q9-J01.

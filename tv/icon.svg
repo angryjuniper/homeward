@@ -1,1 +1,7 @@
-<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="5" width="20" height="14" rx="3.5" fill="#8f86ff"/></svg>
+<svg viewBox="-8 -8 80 80" xmlns="http://www.w3.org/2000/svg">
+  <title>Homeward</title>
+  <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3b3"/><stop offset="1" stop-color="#ffb27a"/></linearGradient>
+  <rect x="-8" y="-8" width="80" height="80" rx="17.6" fill="#16171b"/>
+  <path d="M8.5 31 32 14.5 55.5 31" fill="none" stroke="#f4f5f7" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14" y="30.5" width="36" height="21.5" rx="5" fill="url(#light)"/>
+</svg>

@@ -8,7 +8,13 @@ summary: >
   Vizio's home straight back.
 ---
 
-# Homeward
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+    <img src="docs/images/logo-light.svg" alt="" height="44">
+  </picture>
+  Homeward
+</h1>
 
 A clean, ad-free home screen for Vizio SmartCast TVs, with optional Jellyfin support.
 
