@@ -5,6 +5,9 @@ Versions follow [Semantic Versioning](https://semver.org).
 ## Unreleased
 
 - Logo and browser icon
+- Install guide for Raspberry Pi, Linux, Docker, Proxmox, Mac, Windows and cloud servers, and a help page
+- `compose.yaml` for Docker
+- The systemd service finds Node.js wherever it is installed
 - Screenshots and an animation in the README, remade with `npm run record`
 
 ## 0.1.0 - 2026-12-26

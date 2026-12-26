@@ -1,0 +1,15 @@
+# Runs Homeward in Docker. Steps: docs/INSTALL.md
+services:
+  homeward:
+    image: node:24-alpine
+    working_dir: /app
+    command: node server/main.js
+    user: "1000:1000" # must own data/
+    init: true
+    read_only: true
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    volumes:
+      - .:/app:ro
+      - ./data:/app/data

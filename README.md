@@ -82,8 +82,16 @@ pictures on this page.
 
 ## Set it up
 
-First reserve a fixed address for the TV in your router. Then work through these in order; each does a little
-more than the last. The addresses are examples.
+It runs on anything that is always on and on the same network as the TV: a Raspberry Pi, a NAS, a home server or a
+spare computer. It needs Node.js 22 or newer, about 90 MB of memory and very little processor time.
+
+**[The install guide](docs/INSTALL.md) has the full steps** for a
+[Raspberry Pi or Linux machine](docs/INSTALL.md#raspberry-pi-or-linux), [Docker](docs/INSTALL.md#docker),
+[Proxmox](docs/INSTALL.md#proxmox) and a [Mac or Windows computer](docs/INSTALL.md#mac-or-windows). It also explains why a
+[cloud server](docs/INSTALL.md#cloud-server) is rarely a good idea.
+
+To try it from any computer first, reserve a fixed address for the TV in your router and work through these in order.
+Each does a little more than the last. The address is an example.
 
 ```sh
 npm run probe -- 192.168.1.50        # reads the TV's version details; changes nothing
@@ -95,13 +103,7 @@ npm start                            # the full experience
 
 Not using Jellyfin? Remove `"jellyfin"` from `home` in `config.json`.
 
-### Run it permanently
-
-`deploy/homeward.service` is a systemd service that expects the project in `/opt/homeward`, Node.js at
-`/usr/local/bin/node` and a system user called `homeward`, who must own `data/`.
-
-On Proxmox, `deploy/to-container.sh <container id>` does this inside an existing Debian container. Put Node.js
-and `config.json` in the container first. Run the script again to update; your settings and pairing are kept.
+If something doesn't work, see [Help](docs/HELP.md).
 
 ## Using the remote
 
@@ -167,6 +169,8 @@ npm test
 | `tv/` | The page the TV shows |
 | `sim/` | The simulated TV and Jellyfin |
 | `test/` | Tests, including the page in real browsers |
+| `deploy/`, `compose.yaml` | Files for running it permanently |
+| `docs/INSTALL.md`, `docs/HELP.md` | Installing it on different machines, and fixing problems |
 | `docs/PLAN.md` | Design decisions, measurements and what is still untested |
 
 ### Versions

@@ -7,7 +7,7 @@ StartLimitIntervalSec=0
 [Service]
 User=homeward
 WorkingDirectory=/opt/homeward
-ExecStart=/usr/local/bin/node server/main.js
+ExecStart=/usr/bin/env node server/main.js
 Restart=always
 RestartSec=5
 UMask=0077
